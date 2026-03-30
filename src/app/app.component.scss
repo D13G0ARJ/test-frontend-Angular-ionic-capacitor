@@ -1,0 +1,291 @@
+ion-menu ion-content {
+  --background: var(--ion-item-background, var(--ion-background-color, var(--gestinity-surface, #fff)));
+}
+
+ion-menu.md ion-content {
+  --padding-start: 8px;
+  --padding-end: 8px;
+  --padding-top: 20px;
+  --padding-bottom: 20px;
+}
+
+ion-menu.md ion-list {
+  padding: 20px 0;
+}
+
+ion-menu.md ion-note {
+  margin-bottom: 30px;
+}
+
+ion-menu.md ion-list-header,
+ion-menu.md ion-note {
+  padding-left: 10px;
+}
+
+ion-menu.md ion-list#inbox-list {
+  border-bottom: 1px solid var(--ion-background-color-step-150, var(--gestinity-border-color));
+}
+
+ion-menu.md ion-list#inbox-list ion-list-header {
+  font-size: 22px;
+  font-weight: 600;
+
+  min-height: 20px;
+}
+
+ion-menu.md ion-list#labels-list ion-list-header {
+  font-size: 16px;
+
+  margin-bottom: 18px;
+
+  color: var(--gestinity-text-medium);
+
+  min-height: 26px;
+}
+
+ion-menu.md ion-item {
+  --padding-start: 10px;
+  --padding-end: 10px;
+  border-radius: 4px;
+}
+
+ion-menu.md ion-item.selected {
+  --background: var(--gestinity-menu-item-selected-bg);
+}
+
+ion-menu.md ion-item.selected ion-icon {
+  color: var(--ion-color-primary);
+}
+
+ion-menu.md ion-item ion-icon {
+  color: var(--gestinity-text-slate);
+}
+
+ion-menu.md ion-item ion-label {
+  font-weight: 500;
+}
+
+ion-menu.ios ion-content {
+  --padding-bottom: 20px;
+}
+
+ion-menu.ios ion-list {
+  padding: 20px 0 0 0;
+}
+
+ion-menu.ios ion-note {
+  line-height: 24px;
+  margin-bottom: 20px;
+}
+
+ion-menu.ios ion-item {
+  --padding-start: 16px;
+  --padding-end: 16px;
+  --min-height: 50px;
+}
+
+ion-menu.ios ion-item.selected ion-icon {
+  color: var(--ion-color-primary);
+}
+
+ion-menu.ios ion-item ion-icon {
+  font-size: 24px;
+  color: var(--gestinity-text-slate-light);
+}
+
+ion-menu.ios ion-list#labels-list ion-list-header {
+  margin-bottom: 8px;
+}
+
+ion-menu.ios ion-list-header,
+ion-menu.ios ion-note {
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+ion-menu.ios ion-note {
+  margin-bottom: 8px;
+}
+
+ion-note {
+  display: inline-block;
+  font-size: 16px;
+
+  color: var(--ion-color-medium-shade);
+}
+
+ion-item.selected {
+  --color: var(--ion-color-primary);
+}
+
+/* DESIGN SYSTEM - THE FLUID ENTERPRISE (STITCH) */
+/* Variables now centrally located in src/theme/variables.scss */
+
+/* Sidebar & Header share the exact same primary container color from Stitch */
+.gestinity-menu {
+  --width: 260px;
+  width: var(--width);
+  --background: var(--gestinity-primary-container);
+  color: var(--gestinity-on-primary-container);
+  box-shadow: 2px 0 12px var(--gestinity-shadow-ambient); /* Tinted ambient shadow */
+  z-index: 100;
+}
+
+.gestinity-menu .menu-brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+  background: var(--gestinity-primary-container);
+  color: white;
+}
+
+.gestinity-menu .brand-logo {
+  font-family: 'Manrope', sans-serif;
+  font-weight: 700;
+  font-size: 1.5rem;
+  letter-spacing: -0.02em;
+}
+
+.gestinity-menu .menu-toggle {
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+/* Sidebar lists and submenus */
+ion-menu.gestinity-menu ion-content {
+  --background: var(--gestinity-primary-container);
+}
+
+ion-menu.gestinity-menu ion-item {
+  --background: transparent;
+  --color: var(--gestinity-on-primary-container);
+  font-size: 14.5px;
+  --padding-start: 20px;
+  margin: 4px 12px;
+  border-radius: 8px; /* Slight roundness */
+}
+
+ion-menu.gestinity-menu ion-icon {
+  color: var(--gestinity-on-primary-container) !important;
+}
+
+ion-item.selected, .menu-accordion.accordion-expanding, .menu-accordion.accordion-expanded {
+  --background: var(--gestinity-glass-active); /* Glass-morphic active state */
+  font-weight: 600;
+  border-radius: 8px;
+}
+
+.menu-accordion {
+  background: transparent;
+}
+
+.menu-accordion ion-item[slot="header"] {
+  --background: transparent;
+  --color: var(--gestinity-on-primary-container);
+}
+
+.menu-accordion ion-item[slot="header"]:hover {
+  --background: var(--gestinity-glass-hover);
+}
+
+.submenu-container {
+  background: transparent;
+  padding: 0 0 8px 0;
+}
+
+.submenu-item {
+  --background: transparent;
+  --color: var(--gestinity-on-primary-container-muted);
+  --min-height: 38px;
+  --padding-start: 40px;
+  font-size: 13.5px;
+  margin-top: 2px;
+}
+
+.submenu-item ion-icon {
+  font-size: 14px;
+  margin-right: 8px;
+  opacity: 0.7;
+}
+
+/* Collapsed sidebar logic for Web Desktop */
+:host-context(.sidebar-collapsed) ion-menu.gestinity-menu {
+  --width: 76px !important;
+  max-width: 76px !important;
+  min-width: 76px !important;
+  width: 76px !important;
+  transition: all 0.2s ease-in-out;
+}
+:host-context(.sidebar-collapsed) .menu-brand {
+  padding: 20px 0;
+  justify-content: center;
+}
+:host-context(.sidebar-collapsed) ion-menu.gestinity-menu ion-item {
+  --padding-start: 12px; 
+  --inner-padding-end: 0;
+  margin: 4px 8px; /* space around item */
+}
+:host-context(.sidebar-collapsed) ion-menu.gestinity-menu ion-icon {
+  margin: 0 !important; /* Delete default 32px margin-right from Ionic */
+  font-size: 24px;
+}
+:host-context(.sidebar-collapsed) ion-menu.gestinity-menu ion-label,
+:host-context(.sidebar-collapsed) ion-menu.gestinity-menu .brand-logo {
+  opacity: 0 !important;
+  max-width: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  overflow: hidden !important;
+  white-space: nowrap !important;
+}
+:host-context(.sidebar-collapsed) ion-menu.gestinity-menu ion-item::part(detail-icon),
+:host-context(.sidebar-collapsed) .menu-accordion ion-item[slot="header"]::part(indicator) {
+  display: none !important;
+}
+:host-context(.sidebar-collapsed) ion-split-pane {
+  --side-width: 76px !important;
+  --side-min-width: 76px !important;
+  --side-max-width: 76px !important;
+}
+
+/* Header matching the Sidebar */
+.gestinity-header ion-toolbar {
+  --background: var(--gestinity-primary-container);
+  --color: var(--gestinity-on-primary-container);
+  --min-height: 64px;
+  padding: 0 16px;
+  box-shadow: 0 4px 20px var(--gestinity-shadow-header);
+}
+
+.header-profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-left: 16px;
+  color: var(--gestinity-on-primary-container);
+}
+
+.user-avatar {
+  margin-right: 8px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid var(--gestinity-avatar-border);
+}
+
+.main-body-content {
+  --background: var(--gestinity-background);
+}
+
+/* Override dark mode on prime table specifically just in case */
+:host ::ng-deep .p-datatable * {
+  color-scheme: light !important;
+}

@@ -1,0 +1,70 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Clientes</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <form [formGroup]="form" (ngSubmit)="guardar()" class="clientes-form" data-cy="clientes-formulario">
+    <ion-list>
+      <ion-item>
+        <ion-label position="stacked">Nombre *</ion-label>
+        <ion-input data-cy="cliente-nombre" formControlName="nombre" type="text"></ion-input>
+      </ion-item>
+      @if (nombre.touched && nombre.invalid) {
+        <ion-text color="danger" class="error">Nombre es obligatorio</ion-text>
+      }
+
+      <ion-item>
+        <ion-label position="stacked">NIF *</ion-label>
+        <ion-input data-cy="cliente-nif" formControlName="nif" type="text" autocapitalize="characters"></ion-input>
+      </ion-item>
+      @if (nif.touched && nif.invalid) {
+        <ion-text color="danger" class="error">NIF no válido (formato 12345678Z)</ion-text>
+      }
+
+      <ion-item>
+        <ion-label position="stacked">Email *</ion-label>
+        <ion-input data-cy="cliente-email" formControlName="email" type="email"></ion-input>
+      </ion-item>
+      @if (email.touched && email.invalid) {
+        <ion-text color="danger" class="error">Email no válido</ion-text>
+      }
+
+      <ion-item>
+        <ion-label position="stacked">Teléfono</ion-label>
+        <ion-input data-cy="cliente-telefono" formControlName="telefono" type="tel"></ion-input>
+      </ion-item>
+      @if (telefono.touched && telefono.invalid) {
+        <ion-text color="danger" class="error">Teléfono no válido (9 dígitos)</ion-text>
+      }
+
+      <ion-item>
+        <ion-label position="stacked">Dirección *</ion-label>
+        <ion-input data-cy="cliente-direccion" formControlName="direccion" type="text"></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Fecha alta *</ion-label>
+        <ion-input data-cy="cliente-fechaAlta" formControlName="fechaAlta" type="date"></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Estado *</ion-label>
+        <ion-select data-cy="cliente-estado" formControlName="estado" interface="popover">
+          @for (e of estados; track e.value) {
+            <ion-select-option [value]="e.value">{{ e.label }}</ion-select-option>
+          }
+        </ion-select>
+      </ion-item>
+    </ion-list>
+
+    <div class="clientes-form-actions">
+      <button data-cy="cliente-cancelar" pButton type="button" label="Cancelar" class="p-button-secondary" (click)="cancelar()"></button>
+      <button data-cy="cliente-guardar" pButton type="submit" label="Guardar" icon="pi pi-save" [disabled]="loading"></button>
+    </div>
+  </form>
+</ion-content>

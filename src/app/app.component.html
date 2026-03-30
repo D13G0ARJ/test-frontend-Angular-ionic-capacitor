@@ -1,0 +1,76 @@
+<ion-app>
+  <ion-split-pane contentId="main-content">
+    <ion-menu contentId="main-content" type="overlay" class="gestinity-menu">
+      <div class="menu-brand">
+        <div class="brand-logo">Gestinity</div>
+        <button class="menu-toggle" (click)="toggleMenu()" aria-label="Toggle menu">
+          <ion-icon name="menu-outline"></ion-icon>
+        </button>
+      </div>
+      <ion-content>
+        <ion-accordion-group #accordionGroup id="main-menu" (ionChange)="resetAccordionIfCollapsed($event)">
+          @for (p of appPages; track p.title) {
+            @if (p.children) {
+              <ion-accordion [value]="p.title" class="menu-accordion">
+                <ion-item slot="header" lines="none" class="menu-item-with-children">
+                  <ion-icon aria-hidden="true" slot="start" [ios]="p.icon + '-outline'" [md]="p.icon + '-sharp'"></ion-icon>
+                  <ion-label>{{ p.title }}</ion-label>
+                </ion-item>
+                <div slot="content" class="submenu-container">
+                  @for (sub of p.children; track sub.url) {
+                    <ion-menu-toggle auto-hide="false">
+                      <ion-item
+                        routerDirection="root"
+                        [routerLink]="[sub.url]"
+                        lines="none"
+                        detail="false"
+                        routerLinkActive="selected"
+                        class="submenu-item"
+                      >
+                        <ion-icon name="arrow-forward-outline" slot="start"></ion-icon>
+                        <ion-label>{{ sub.title }}</ion-label>
+                      </ion-item>
+                    </ion-menu-toggle>
+                  }
+                </div>
+              </ion-accordion>
+            } @else {
+              <ion-menu-toggle auto-hide="false">
+                <ion-item
+                  routerDirection="root"
+                  [routerLink]="[p.url]"
+                  lines="none"
+                  detail="false"
+                  routerLinkActive="selected"
+                >
+                  <ion-icon aria-hidden="true" slot="start" [ios]="p.icon + '-outline'" [md]="p.icon + '-sharp'"></ion-icon>
+                  <ion-label>{{ p.title }}</ion-label>
+                </ion-item>
+              </ion-menu-toggle>
+            }
+          }
+        </ion-accordion-group>
+      </ion-content>
+    </ion-menu>
+
+    <div id="main-content" class="ion-page">
+      <ion-header class="gestinity-header ion-no-border">
+        <ion-toolbar>
+          <ion-buttons slot="start" class="mobile-menu-btn">
+            <ion-menu-button></ion-menu-button>
+          </ion-buttons>
+          <div class="header-profile" slot="start">
+            <ion-icon name="person" class="profile-icon"></ion-icon>
+            <span class="profile-name">BIENVENIDO, Ecofrut DEV</span>
+          </div>
+          <ion-avatar slot="end" class="user-avatar">
+            <img src="https://ionicframework.com/docs/img/demos/avatar.svg" />
+          </ion-avatar>
+        </ion-toolbar>
+      </ion-header>
+      <ion-content class="main-body-content">
+        <ion-router-outlet></ion-router-outlet>
+      </ion-content>
+    </div>
+  </ion-split-pane>
+</ion-app>

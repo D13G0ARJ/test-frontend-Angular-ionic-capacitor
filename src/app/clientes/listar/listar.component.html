@@ -1,0 +1,103 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Clientes</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="clientes-toolbar">
+    <span class="p-input-icon-left">
+      <i class="pi pi-search"></i>
+      <input
+        data-cy="clientes-buscar"
+        pInputText
+        type="text"
+        placeholder="Buscar"
+        (input)="applyGlobalFilter($any($event.target).value)"
+      />
+    </span>
+
+    <button data-cy="clientes-nuevo" pButton type="button" label="Nuevo cliente" icon="pi pi-plus" (click)="nuevo()"></button>
+  </div>
+
+  <div class="clientes-table-wrapper">
+    <p-table
+      #dt
+      data-cy="clientes-tabla"
+      [value]="clientes"
+      [columns]="columns"
+      [paginator]="true"
+      [rows]="10"
+      [rowsPerPageOptions]="[10, 20, 50]"
+      [loading]="loading"
+      [globalFilterFields]="['nombre','nif','email','telefono','direccion','fechaAlta','estado']"
+      [scrollable]="true"
+      scrollHeight="flex"
+      sortMode="multiple"
+    >
+      <ng-template pTemplate="header" let-columns>
+        <tr>
+          @for (col of columns; track col.field) {
+            <th [pSortableColumn]="col.field">
+              <div style="display: flex; align-items: center; gap: 0.5rem; white-space: nowrap; height: 100%">
+                <span>{{ col.header }}</span>
+                <p-sortIcon [field]="col.field"></p-sortIcon>
+
+                @if (col.filterable) {
+                  <p-columnFilter
+                    [field]="col.field"
+                    display="menu"
+                    matchMode="contains"
+                    [showMatchModes]="false"
+                    [showOperator]="false"
+                    [showAddButton]="false"
+                  ></p-columnFilter>
+                }
+              </div>
+            </th>
+          }
+          <th style="width: 10rem">Acciones</th>
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="body" let-rowData>
+        <tr>
+          @for (col of columns; track col.field) {
+            <td>
+              {{ rowData[col.field] }}
+            </td>
+          }
+          <td class="clientes-actions">
+            <button
+              data-cy="clientes-editar"
+              pButton
+              type="button"
+              icon="pi pi-pencil"
+              class="p-button-text"
+              (click)="editar(rowData)"
+              aria-label="Editar"
+            ></button>
+            <button
+              data-cy="clientes-eliminar"
+              pButton
+              type="button"
+              icon="pi pi-trash"
+              class="p-button-text p-button-danger"
+              (click)="eliminar(rowData)"
+              aria-label="Eliminar"
+            ></button>
+          </td>
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="emptymessage">
+        <tr>
+          <td [attr.colspan]="columns.length + 1">Sin clientes</td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </div>
+</ion-content>

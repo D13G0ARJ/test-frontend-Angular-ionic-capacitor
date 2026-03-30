@@ -1,0 +1,16 @@
+.clientes-form {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.error {
+  display: block;
+  margin: 0.25rem 1rem 0.75rem;
+}
+
+.clientes-form-actions {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: flex-end;
+  margin-top: 1rem;
+}

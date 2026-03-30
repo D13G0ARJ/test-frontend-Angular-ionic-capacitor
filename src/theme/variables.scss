@@ -1,0 +1,51 @@
+// For information on how to create your own theme, please refer to:
+// https://ionicframework.com/docs/theming/
+
+:root {
+	/** UNIFEMA brand primary (ajustado a cyan/turquoise de la maqueta) */
+	--ion-color-primary: #17b6d9;
+	--ion-color-primary-rgb: 23, 182, 217;
+	--ion-color-primary-contrast: #ffffff;
+	--ion-color-primary-contrast-rgb: 255, 255, 255;
+	--ion-color-primary-shade: #1299b3;
+	--ion-color-primary-tint: #34c5e3;
+
+	/* DESIGN SYSTEM - THE FLUID ENTERPRISE (STITCH) */
+	--gestinity-background: #f6faff;
+	--gestinity-surface: #ffffff;
+	--gestinity-surface-low: #f0f4fa;
+	
+	/* The vibrant blue color from the image for the Sidebar and Header */
+	--gestinity-primary-container: #00a0e3; 
+	--gestinity-primary: #006591;
+	
+	/* Text colors overriding dark mode defaults */
+	--gestinity-on-primary-container: #ffffff; /* White text on blue sidebar */
+	--gestinity-on-surface: #171c20; /* Dark text for main content */
+	--gestinity-on-surface-variant: #3e4850;
+
+	/* Neutral / Utility Colors */
+	--gestinity-border-color: #d7d8da;
+	--gestinity-text-muted: #8c8c8c;
+	--gestinity-text-medium: #757575;
+	--gestinity-text-slate: #616e7e;
+	--gestinity-text-slate-light: #73849a;
+
+	/* Menu State Colors (Glass / Opacity) */
+	--gestinity-menu-item-selected-bg: rgba(var(--ion-color-primary-rgb), 0.14);
+	--gestinity-glass-active: rgba(255, 255, 255, 0.15);
+	--gestinity-glass-hover: rgba(255, 255, 255, 0.08);
+	--gestinity-on-primary-container-muted: rgba(255, 255, 255, 0.85);
+
+	/* Shadows & Borders */
+	--gestinity-shadow-ambient: rgba(23, 28, 32, 0.05);
+	--gestinity-shadow-header: rgba(0, 101, 145, 0.1);
+	--gestinity-avatar-border: rgba(255, 255, 255, 0.4);
+}
+
+/* Force standard light colors to prevent PrimeNG/Ionic dark mode from turning global layout black */
+html, body {
+	background-color: var(--gestinity-background) !important;
+	color: var(--gestinity-on-surface) !important;
+	color-scheme: light !important;
+}
